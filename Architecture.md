@@ -1,0 +1,5 @@
+- Uses `Microsoft.Extensions.DependencyInjection` for dependency injection, following the .NET standard.
+- Each message is handled in a new DI scope — similar to the per-request model in ASP.NET.
+- The syntax is inspired by the Telegraf library and combines well with ASP.NET minimal APIs, allowing you to inject dependencies directly into delegates.
+- Only one handler will process each incoming message — the **first** one whose condition matches.
+- Handlers are evaluated in the order they are added to the bot.
