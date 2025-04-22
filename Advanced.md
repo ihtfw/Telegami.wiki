@@ -3,5 +3,5 @@ That's why we have Scene. Scene is bound to the user ID, chat ID, and thread ID,
 
 Let's check out two approaches:
 
-- [[Advanced/Scene]]
-- [[Advanced/WizardScene]]
+- [[Scene]]
+- [[WizardScene]]
