@@ -1,25 +1,22 @@
+
 Easy to use and it's like bot inside bot with special handlers Enter and Leave.
 
+Example of inline Scene
 ```CSharp
-
 // let's add command, so we can start scene
 bot.Command("person", async ctx => { await ctx.EnterSceneAsync("person_scene"); });
 
 // let's define scene, where we will collect all required information
-var personCardScene = new Scene("person_scene");
+var personCardScene = new Scene()
 // Enter will be executed when EnterSceneAsync is invoked with message context that was at that moment
-personCardScene.Enter(async ctx => await ctx.SendAsync("Hi! What's your name?"));
-
+.Enter(async ctx => await ctx.SendAsync("Hi! What's your name?"))
 // Leave will be executed when LeaveSceneAsync is invoked with message context that was at that moment
-personCardScene.Leave(async ctx =>
+.Leave(async ctx =>
 {
     var person = ctx.Session.Get<Person>() ?? new Person();
-
     await ctx.ReplyAsync($"Your name is {person.Name} {person.LastName}, you are {person.Age} years old.");
-});
-
-// 
-personCardScene.On(MessageType.Text, async ctx =>
+})
+.On(MessageType.Text, async ctx =>
 {
     var person = ctx.Session.Get<Person>() ?? new Person();
 
@@ -54,6 +51,6 @@ personCardScene.On(MessageType.Text, async ctx =>
 });
 
 // also it's required to add scene to bot, so it knows about it
-bot.AddScene(personCardScene);
+bot.AddScene("person_scene", personCardScene);
 
 ```
