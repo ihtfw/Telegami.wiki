@@ -1,11 +1,13 @@
+
 `WizardScene` has stages that can be invoked one by one. Let’s see the same example with this approach.  
 For the wizard, we have a special class, `WizardContext`, to track the wizard's step, and `WizardContext<TState>` to track the step and provide a strongly-typed state.
 
+Example of inline WizardScene
 ```CSharp
 // let's add command, so we can start scene
 bot.Command("person_wizard", async ctx => { await ctx.EnterSceneAsync("person_wizard_scene"); });
 
-var wizardScene = new WizardScene("person_wizard_scene",
+var wizardScene = new WizardScene(
     async (MessageContext ctx, WizardContext wiz) =>
     {
         // first step will be invoked on Enter
@@ -63,5 +65,5 @@ var wizardScene = new WizardScene("person_wizard_scene",
     }
 );
 
-bot.AddScene(wizardScene);
+bot.AddScene("person_wizard_scene", wizardScene);
 ```
